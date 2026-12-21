@@ -82,7 +82,7 @@ func (a *AdDistance) Get(ctx context.Context, publisher peer.AddrInfo, oldestCid
 	}
 
 	dist := a.store.distance()
-	if int64(dist) > a.depthLimit {
+	if a.depthLimit > 0 && int64(dist) > a.depthLimit {
 		dist = -1
 	}
 
